@@ -4,6 +4,14 @@ A Python model that estimates the annual **process heat demand of a biogas plant
 
 > Developed as part of a research/engineering study on flexible heat supply for biogas plants. Reference year: **2024**.
 
+## Smart Afforestation Management System
+
+The static tree-plantation tracker is in [`site/`](site/). It is deployed to GitHub Pages when changes are pushed to `main`:
+
+**Public app:** https://kishor8310.github.io/process-heat-modelling-of-AD-plant-and-LCOH-calculation/
+
+To run it locally, open `site/index.html` in a browser or run `python -m http.server 8000 --directory site` and visit `http://localhost:8000`. Plantation records are stored in the current browser's local storage; they are not shared with other visitors or synchronized between devices.
+
 ---
 
 ## Features
