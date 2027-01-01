@@ -1,4 +1,4 @@
-# Biogas Plant Heat Model & iKWK Simulation
+# Biogas and power generation Plant Heat Model & iKWK Simulation
 
 A Python model that estimates the annual **process heat demand of a biogas plant** (incl. a connected district heating network) on a daily basis and simulates a **price-driven innovative CHP system (iKWK)** – CHP unit, heat pump, power-to-heat element and thermal storage – on a 15-minute resolution using day-ahead electricity prices. It also compares the **specific heat generation costs** of several supply options.
 
