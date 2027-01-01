@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Biogas calculator</title>
+  <link rel="icon" href="data:,">
+  <meta name="claude:search" content="A simple biogas calculator. Enter daily cattle dung and food waste to get gas yield and usable energy, and enter a water heating test to get thermal efficiency.">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body {
+      font: 16px/1.5 system-ui, sans-serif;
+      max-width: 560px;
+      margin: auto;
+      padding: 20px;
+      color: #1c2418;
+      background: #fff;
+    }
+    h1, h2 {
+      color: #2f6b2f;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input, button {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 9px;
+      font: inherit;
+    }
+    button {
+      margin-top: 14px;
+      background: #2f6b2f;
+      color: #fff;
+      border: 0;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    output {
+      display: block;
+      margin-top: 12px;
+      font-weight: 600;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <h1>Biogas calculator</h1>
+
+  <h2>Gas yield and usable energy</h2>
+  <label>Cattle dung (kg/day)<input id="d" type="number" min="0" value="100"></label>
+  <label>Food waste (kg/day)<input id="f" type="number" min="0" value="50"></label>
+  <label>Burner efficiency (%)<input id="b" type="number" min="0" max="100" value="55"></label>
+  <label>Generator electrical efficiency (%)<input id="g" type="number" min="0" max="100" value="25"></label>
+  <button type="button" id="c1">Calculate energy</button>
+  <output id="o1" aria-live="polite"></output>
+
+  <h2>Thermal efficiency test</h2>
+  <label>Water heated (litres)<input id="w" type="number" min="0" value="1"></label>
+  <label>Starting temperature (&deg;C)<input id="t1" type="number" value="25"></label>
+  <label>Final temperature (&deg;C)<input id="t2" type="number" value="95"></label>
+  <label>Gas used (litres)<input id="u" type="number" min="0" value="30"></label>
+  <button type="button" id="c2">Calculate efficiency</button>
+  <output id="o2" aria-live="polite"></output>
+
+  <p>Assumes 60% methane. Dung yields 0.036 m&sup3; and food waste 0.1125 m&sup3; of biogas per kg; these are typical values, not measurements.</p>
+
+  <script>
+    const el = i => document.getElementById(i);
+    const n = i => parseFloat(el(i).value);
+
+    el('c1').onclick = () => {
+      const d = n('d'), f = n('f'), b = n('b'), g = n('g');
+      if (!(d >= 0 && f >= 0 && b >= 0 && b <= 100 && g >= 0 && g <= 100)) {
+        el('o1').textContent = 'Enter valid values (efficiency 0 to 100).';
+        return;
+      }
+
+      const gas = d * 0.036 + f * 0.1125;
+      const e = gas * 21.5 / 3.6;
+      el('o1').textContent =
+        `Biogas: ${gas.toFixed(2)} m³/day
+Gross energy: ${e.toFixed(1)} kWh/day
+Cooking heat: ${(e * b / 100).toFixed(1)} kWh/day
+OR electricity: ${(e * g / 100).toFixed(1)} kWh/day`;
+    };
+
+    el('c2').onclick = () => {
+      const w = n('w');
+      const rise = n('t2') - n('t1');
+      const u = n('u');
+      const eff = w * 4.186 * rise / (u * 21.5) * 100;
+      el('o2').textContent =
+        (w > 0 && rise > 0 && u > 0 && eff <= 100)
+          ? `Thermal efficiency: ${eff.toFixed(1)}%`
+          : 'Check your readings.';
+    };
+
+    el('c1').click();
+    el('c2').click();
+  </script>
+</body>
+</html>
